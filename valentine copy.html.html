@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Be My Valentine, Kriti? 💕 - By Lucky</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(-45deg, #ff6b9d, #c44569, #f8b500, #ff9a9e);
+      background-size: 400% 400%;
+      animation: bgMove 15s ease infinite;
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Card */
+    .card {
+      width: min(92%, 480px);
+      padding: 50px 35px 55px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px);
+      border-radius: 32px;
+      text-align: center;
+      box-shadow:
+        0 35px 90px rgba(0,0,0,0.3),
+        inset 0 0 0 1px rgba(255,255,255,0.5);
+      position: relative;
+      animation: cardIn 1.2s ease;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(40px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Glow ring */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 35px;
+      background: linear-gradient(135deg, #ff6b9d, #c44569, #f8b500);
+      z-index: -1;
+      filter: blur(25px);
+      opacity: 0.6;
+    }
+
+    .emoji {
+      font-size: 75px;
+      margin-bottom: 15px;
+      animation: heartbeat 1.6s infinite;
+      display: inline-block;
+    }
+
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      20% { transform: scale(1.1); }
+      40% { transform: scale(1); }
+      60% { transform: scale(1.15); }
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 32px;
+      color: #c41e3a;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 35px;
+      font-style: italic;
+    }
+
+    .message {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      position: relative;
+      height: 85px;
+      margin-bottom: 8px;
+    }
+
+    button {
+      position: absolute;
+      padding: 15px 40px;
+      border-radius: 45px;
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      font-family: "Poppins", sans-serif;
+    }
+
+    button:active {
+      transform: scale(0.93);
+    }
+
+    #yes {
+      left: 10%;
+      background: linear-gradient(135deg, #ff6b9d, #ff4757);
+      color: #fff;
+      box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+    }
+
+    #yes:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(255, 71, 87, 0.8);
+    }
+
+    #no {
+      left: 52%;
+      background: rgba(255,255,255,0.95);
+      color: #666;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+
+    #no:hover {
+      background: rgba(240, 240, 240, 0.95);
+    }
+
+    .hint {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #999;
+      font-style: italic;
+    }
+
+    /* Floating depth hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      animation: floatUp linear forwards;
+      pointer-events: none;
+      filter: blur(0.2px);
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-130vh) scale(2);
+        opacity: 0;
+      }
+    }
+
+    /* Particle effect */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+    }
+
+    /* Image Carousel */
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto 30px;
+      border-radius: 24px;
+      overflow: visible;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    .carousel-slide {
+      display: none;
+      width: 100%;
+      height: 300px;
+      animation: fadeIn 0.8s ease-in-out;
+      border-radius: 24px;
+    }
+
+    .carousel-slide.active {
+      display: block;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 24px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      h1 { font-size: 28px; }
+      .emoji { font-size: 65px; }
+      .message { font-size: 14px; }
+      button { padding: 13px 32px; font-size: 15px; }
+      #yes { left: 6%; }
+      #no { left: 50%; }
+      .card { padding: 40px 28px 48px; }
+      .carousel-slide { height: 250px; }
+      .carousel-container { max-width: 350px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    
+    <!-- Image Carousel -->
+    <div class="carousel-container">
+      <div class="carousel-slide active">
+        <img src="https://i.ibb.co/xSYsLp83/image-1.jpg" alt="Memory 1">
+      </div>
+      <div class="carousel-slide">
+        <img src="https://i.ibb.co/BKSnhgK9/image-2.jpg" alt="Memory 2">
+      </div>
+      <div class="carousel-slide">
+        <img src="https://i.ibb.co/k2K1SK5Y/image-3.jpg" alt="Memory 3">
+      </div>
+      <div class="carousel-slide">
+        <img src="https://i.ibb.co/N63z5HG6/image-4.jpg" alt="Memory 4">
+      </div>
+      <div class="carousel-slide">
+        <img src="https://i.ibb.co/RGHdN1rD/image-5.jpg" alt="Memory 5">
+      </div>
+    </div>
+
+    <div class="emoji">💗</div>
+    <h1>Kriti,<br>Will You Be My Valentine?</h1>
+    <p class="subtitle">A question from your Lucky that changes everything... 🍀</p>
+    
+    <p class="message">
+      You make my heart skip a beat, and every moment with you feels like magic. ✨<br><br>
+      <span style="font-size: 14px;">Dil se, Lucky ❤️</span>
+    </p>
+
+    <div class="buttons">
+      <button id="yes">Yes! 💕</button>
+      <button id="no">Maybe Not</button>
+    </div>
+
+    <div class="hint">Choose wisely... 😉</div>
+  </div>
+
+  <!-- Sounds -->
+  <audio id="noBtnSound" src="https://assets.mixkit.co/sfx/preview/mixkit-message-pop-alert-989.mp3"></audio>
+  <audio id="yesSound" src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3"></audio>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const card = document.querySelector(".card");
+    const noBtnSound = document.getElementById("noBtnSound");
+    const yesSound = document.getElementById("yesSound");
+
+    let noClickCount = 0;
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".carousel-slide");
+
+    // Carousel functionality
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove("active");
+      });
+      slides[index].classList.add("active");
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    // Auto-rotate carousel every 4 seconds
+    setInterval(nextSlide, 4000);
+
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      noBtnSound.currentTime = 0;
+      noBtnSound.play();
+
+      // Escape behavior works for all users (smartphone and desktop)
+      const buttonsContainer = document.querySelector(".buttons");
+      const btnRect = noBtn.getBoundingClientRect();
+
+      // Calculate escape position with dramatic movement
+      const randomX = Math.random() * (buttonsContainer.offsetWidth - btnRect.width - 40) + 20;
+      const randomY = Math.random() * (buttonsContainer.offsetHeight - btnRect.height - 40) + 20;
+
+      // Add dramatic animation
+      noBtn.style.transition = "all 0.15s cubic-bezier(0.68, -0.55, 0.265, 1.55)";
+      noBtn.style.transform = "scale(1.15) rotate(-5deg)";
+      
+      setTimeout(() => {
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+        noBtn.style.transform = "scale(1) rotate(0deg)";
+      }, 30);
+
+      noClickCount++;
+      
+      if (noClickCount > 3) {
+        noBtn.textContent = "Hmm... 🤔";
+      }
+      if (noClickCount > 6) {
+        noBtn.textContent = "C'mon... 😊";
+      }
+      if (noClickCount > 9) {
+        noBtn.textContent = "You sure? 💔";
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      yesSound.play();
+
+      // Confetti burst
+      confetti({
+        particleCount: 300,
+        spread: 130,
+        origin: { y: 0.65 },
+        colors: ['#ff6b9d', '#ff4757', '#ffb347', '#ff6348']
+      });
+
+      // More confetti from sides
+      confetti({
+        particleCount: 150,
+        angle: 60,
+        spread: 55,
+        origin: { x: 0, y: 0.5 }
+      });
+
+      confetti({
+        particleCount: 150,
+        angle: 120,
+        spread: 55,
+        origin: { x: 1, y: 0.5 }
+      });
+
+      setTimeout(() => {
+        yesBtn.disabled = true;
+        noBtn.disabled = true;
+        yesBtn.style.background = "linear-gradient(135deg, #4CAF50, #45a049)";
+        yesBtn.textContent = "Date Confirmed! 🎉";
+        
+        setTimeout(() => {
+          window.location.href = "success.html";
+        }, 1000);
+      }, 500);
+    });
+
+    // Floating hearts background
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      const hearts = ["❤️", "💗", "💖", "💝"];
+      heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 16 + "px";
+      heart.style.animationDuration = Math.random() * 3.5 + 4.5 + "s";
+      heart.style.opacity = Math.random() * 0.4 + 0.35;
+
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8500);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+</html>
